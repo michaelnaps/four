@@ -49,6 +49,12 @@ function StatsBase.mean(P::PowerSpectrum)::defFloat
     return sum( P.R.*P.F.ω )./P.R̂
 end
 
+function entropy(P::PowerSpectrum)::defFloat
+    # Extract the normalized power spectrum scores.
+    R = (P.R./P.R̂)[2:end]
+    return -sum( R./sum( R ).*log2.( R./sum( R ) ) )
+end
+
 function Plots.plot!(plt::Plots.Plot, P::PowerSpectrum; norm::Bool=true, args...)::Plots.Plot
     R̂ = norm ? P.R̂ : 1.0
     return plot!( plt, P.F.ω, P.R./R̂; args... )
